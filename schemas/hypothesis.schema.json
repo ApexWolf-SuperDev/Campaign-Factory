@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hypothesis",
+  "description": "One entry in hypotheses.json, written by P-16, sized by P-17.",
+  "type": "object",
+  "required": [
+    "hypothesis_id",
+    "signal_ids",
+    "cohort_id",
+    "component",
+    "change",
+    "primary_metric",
+    "predicted_effect",
+    "mde",
+    "sizing",
+    "status"
+  ],
+  "properties": {
+    "hypothesis_id": {
+      "type": "string"
+    },
+    "signal_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cohort_id": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string"
+    },
+    "current_behaviour": {
+      "type": "string"
+    },
+    "change": {
+      "type": "string"
+    },
+    "primary_metric": {
+      "type": "string"
+    },
+    "predicted_effect": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "enum": [
+            "up",
+            "down"
+          ]
+        },
+        "magnitude_pp": {
+          "type": "number"
+        }
+      }
+    },
+    "mde": {
+      "type": "number",
+      "description": "absolute; from business value, never from available traffic"
+    },
+    "guardrail_metrics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sizing": {
+      "type": "object",
+      "required": [
+        "required_n_per_arm",
+        "cohort_21d_traffic",
+        "runtime_days",
+        "verdict"
+      ],
+      "properties": {
+        "required_n_per_arm": {
+          "type": "integer"
+        },
+        "cuped_adjusted_n": {
+          "type": "integer"
+        },
+        "cohort_21d_traffic": {
+          "type": "integer"
+        },
+        "runtime_days": {
+          "type": "integer"
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "reject"
+          ]
+        }
+      }
+    },
+    "portfolio_class": {
+      "enum": [
+        "incremental",
+        "structural"
+      ]
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "rejected_sizing",
+        "rejected_duplicate",
+        "queued",
+        "approved",
+        "building",
+        "verifying",
+        "redo",
+        "staged",
+        "live",
+        "concluded"
+      ]
+    },
+    "rejection_reason": {
+      "type": "string"
+    }
+  }
+}

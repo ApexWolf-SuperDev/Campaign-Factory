@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifest line",
+  "description": "One append-only line of MANIFEST.jsonl. Every state transition in the factory.",
+  "type": "object",
+  "required": [
+    "ts",
+    "actor",
+    "event",
+    "experiment_id"
+  ],
+  "properties": {
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "string",
+      "description": "worker-<n>, integrator, watchdog, human:<name>"
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "task_claimed",
+        "build_complete",
+        "qa_round",
+        "gates_passed",
+        "redo_filed",
+        "baseline_pinned",
+        "launched",
+        "watchdog_poll",
+        "breach_suspect",
+        "breach_confirmed",
+        "rolled_back",
+        "stopping_reached",
+        "integrity_check",
+        "analysis_written",
+        "verdict",
+        "promotion_queued",
+        "promoted",
+        "adopted_orphan",
+        "lock_broken",
+        "halt",
+        "bootstrap"
+      ]
+    },
+    "experiment_id": {
+      "type": "string"
+    },
+    "detail": {
+      "type": "object",
+      "description": "event-specific payload; keep it queryable, not prosaic"
+    }
+  }
+}

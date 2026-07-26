@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cohort",
+  "description": "One entry in cohorts.json, built by P-02.",
+  "type": "object",
+  "required": [
+    "cohort_id",
+    "template",
+    "intent",
+    "locale",
+    "traffic_band",
+    "page_count",
+    "sessions_21d",
+    "baseline_primary",
+    "max_mde_21d"
+  ],
+  "properties": {
+    "cohort_id": {
+      "type": "string"
+    },
+    "template": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "traffic_band": {
+      "enum": [
+        "high",
+        "mid",
+        "low"
+      ]
+    },
+    "page_count": {
+      "type": "integer"
+    },
+    "sessions_21d": {
+      "type": "integer"
+    },
+    "baseline_primary": {
+      "type": "number"
+    },
+    "max_mde_21d": {
+      "type": "number",
+      "description": "smallest absolute effect detectable in 21 days at 95/80"
+    },
+    "homogeneity_cv": {
+      "type": "number",
+      "description": "coefficient of variation of page-level baselines; must be <= 0.5"
+    }
+  }
+}

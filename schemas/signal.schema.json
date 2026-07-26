@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signal",
+  "description": "One line of signals.jsonl, emitted by the Sense loop (P-13).",
+  "type": "object",
+  "required": [
+    "signal_id",
+    "ts",
+    "cohort_id",
+    "type",
+    "score",
+    "evidence",
+    "status"
+  ],
+  "properties": {
+    "signal_id": {
+      "type": "string",
+      "description": "sig-YYYYMMDD-<seq>"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cohort_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "engagement_decay",
+        "funnel_drop",
+        "component_underperformance",
+        "form_abandonment",
+        "scroll_cliff",
+        "zero_result_search",
+        "breakage_smell",
+        "segment_divergence",
+        "seasonality_drift",
+        "intent_mismatch",
+        "cannibalization",
+        "orphaned_intent"
+      ]
+    },
+    "score": {
+      "type": "number",
+      "description": "traffic x gap-to-cohort-median x strategic_weight"
+    },
+    "metric": {
+      "type": "string"
+    },
+    "observed": {
+      "type": "number"
+    },
+    "baseline": {
+      "type": "number"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "queries and notes that reproduce the finding"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "triaged-behavior",
+        "triaged-incident",
+        "triaged-artifact",
+        "hypothesized",
+        "closed"
+      ]
+    }
+  }
+}
